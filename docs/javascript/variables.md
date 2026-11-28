@@ -97,8 +97,3 @@ Les variables de type _object_ sont **mutables** : on peut modifier leur contenu
 const user = { name: "John" }
 user.name = "James" // OK : on modifie le contenu, pas la variable
 ```
-
-Pour la suite, voir :
-
-- [Les tableaux](./tableaux)
-- [Les objets](./objets)

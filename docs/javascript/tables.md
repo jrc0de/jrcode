@@ -13,10 +13,6 @@ alphabet[2] = "d" // ["a", "b", "d"]
 alphabet.length // 3
 ```
 
-::: info
-Les méthodes des tableaux (`push`, `slice`, `forEach`...) sont regroupées dans la page [Méthodes des tableaux](./methodes-tableaux).
-:::
-
 ## Destructuring de tableau
 
 Le destructuring permet d'**extraire des valeurs** d'un tableau et de les assigner directement à des variables. On extrait les valeurs **par position** :
