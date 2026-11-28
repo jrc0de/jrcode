@@ -79,7 +79,11 @@ export default withMermaid(
               {
                 text: "Structures de données",
                 items: [
-                  { text: "Tableaux", link: "/javascript/tableaux" },
+                  { text: "Tableaux", link: "/javascript/tables" },
+                  {
+                    text: "Méthodes de tableaux",
+                    link: "/javascript/tables-methods",
+                  },
                   { text: "Objets", link: "/javascript/objets" },
                   { text: "Set", link: "/javascript/set" },
                   { text: "Map", link: "/javascript/map" },

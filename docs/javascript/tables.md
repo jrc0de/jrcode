@@ -13,18 +13,9 @@ alphabet[2] = "d" // ["a", "b", "d"]
 alphabet.length // 3
 ```
 
-## Méthodes utiles
-
-```js
-const alphabet = ["a", "b", "c"]
-
-alphabet.push("d") // ['a', 'b', 'c', 'd']
-alphabet.pop() // ['a', 'b', 'c']
-alphabet.unshift("z") // ['z', 'a', 'b', 'c']
-alphabet.shift() // ['a', 'b', 'c']
-alphabet.indexOf("c") // 2
-alphabet.includes("z") // false
-```
+::: info
+Les méthodes des tableaux (`push`, `slice`, `forEach`...) sont regroupées dans la page [Méthodes des tableaux](./methodes-tableaux).
+:::
 
 ## Destructuring de tableau
 
