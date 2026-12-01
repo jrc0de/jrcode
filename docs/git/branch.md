@@ -32,31 +32,10 @@ git checkout <name> # changer de branche
 git merge <feature>
 ```
 
-```mermaid
-gitGraph
-   commit id: "A"
-   commit id: "B"
-   branch feature
-   commit id: "C"
-   commit id: "D"
-   checkout main
-   commit id: "E"
-   merge feature id: "F - merge commit"
-```
-
 - Avec `rebase`, les commits de la branche sont rejoués un par un au-dessus de `main`, ce qui donne un historique linéaire sans commit de fusion :
 
 ```bash
 git rebase <feature>
-```
-
-```mermaid
-gitGraph
-   commit id: "A"
-   commit id: "B"
-   commit id: "E"
-   commit id: "C'"
-   commit id: "D'"
 ```
 
 ## Suppression
