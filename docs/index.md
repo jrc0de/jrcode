@@ -80,4 +80,10 @@ features:
     link: /mei/introduction
     icon:
       src: /img/mei.png
+
+  - title: Homebrew
+    details: Gestionnaire de paquets pour macOS.
+    link: /homebrew
+    icon:
+      src: /img/homebrew.svg
 ---

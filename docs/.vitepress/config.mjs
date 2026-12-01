@@ -39,6 +39,7 @@ export default withMermaid(
             { text: "Zsh", link: "/zsh" },
             { text: "VSCode", link: "/vscode" },
             { text: "Photopea", link: "/photopea" },
+            { text: "Homebrew", link: "/homebrew" },
           ],
         },
       ],
