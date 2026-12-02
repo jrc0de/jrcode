@@ -33,6 +33,12 @@ features:
     icon:
       src: /img/css.svg
 
+  - title: Vue.js
+    details: Framework JavaScript pour construire des interfaces utilisateur.
+    link: /vue
+    icon:
+      src: /img/vue.svg
+
   - title: SQL
     details: Langage de requêtes pour bases de données relationnelles.
     link: /sql/basic
