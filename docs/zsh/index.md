@@ -5,6 +5,9 @@
 ```bash
 pwd # afficher le dossier courant
 ls # lister le contenu du dossier
+ls -a # inclure les fichiers cachés
+ls -l # liste détaillée (droits, taille, date)
+ls -la # liste détaillée + fichiers cachés
 cd [path] # changer de répertoire
 cd - # revenir au dossier précédent
 cd .. # aller au dossier parent
