@@ -162,7 +162,7 @@ alphabet.join(" / ") // "a / b / c"
 const alphabet = ["a", "b", "c"]
 
 for (const letter of alphabet) {
-  console.log(letter)
+   console.log(letter)
 }
 // "a"
 // "b"
@@ -175,9 +175,9 @@ On peut interrompre la boucle avec `break`, ou passer à l'élément suivant ave
 const numbers = [1, 2, 3, 4]
 
 for (const n of numbers) {
-  if (n === 2) continue // passe au suivant
-  if (n === 4) break // sort de la boucle
-  console.log(n)
+   if (n === 2) continue // passe au suivant
+   if (n === 4) break // sort de la boucle
+   console.log(n)
 }
 // 1, 3
 ```
@@ -186,7 +186,7 @@ Pour récupérer l'index en plus de la valeur, on utilise `entries()` avec le de
 
 ```js
 for (const [index, letter] of alphabet.entries()) {
-  console.log(index, letter)
+   console.log(index, letter)
 }
 // 0 "a"
 // 1 "b"
@@ -197,7 +197,7 @@ for (const [index, letter] of alphabet.entries()) {
 
 ```js
 for (const char of "abc") {
-  console.log(char)
+   console.log(char)
 }
 // "a", "b", "c"
 ```
@@ -212,7 +212,7 @@ La fonction reçoit 3 arguments : l'élément, son index, et le tableau lui-mêm
 const alphabet = ["a", "b", "c"]
 
 alphabet.forEach((letter, index, array) => {
-  console.log(index, letter, array.length)
+   console.log(index, letter, array.length)
 })
 // 0 "a" 3
 // 1 "b" 3

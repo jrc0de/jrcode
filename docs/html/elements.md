@@ -32,13 +32,13 @@ Les listes non ordonnées utilisent la balise `ul` avec des éléments `li`, et 
 
 ```html
 <ul>
-  <li>Élément de liste</li>
-  <li>Autre élément</li>
+   <li>Élément de liste</li>
+   <li>Autre élément</li>
 </ul>
 
 <ol>
-  <li>Premier élément</li>
-  <li>Deuxième élément</li>
+   <li>Premier élément</li>
+   <li>Deuxième élément</li>
 </ol>
 ```
 
@@ -48,10 +48,10 @@ Les images sont insérées avec la balise `img`, qui est auto-fermante. Elle uti
 
 ```html
 <img
-  src="img/image.jpg"
-  alt="Description de l'image"
-  width="300"
-  height="200"
+   src="img/image.jpg"
+   alt="Description de l'image"
+   width="300"
+   height="200"
 />
 ```
 

@@ -10,7 +10,7 @@ Le mot clé **return** (optionnel) permet de retourner une valeur ; sans lui la 
 
 ```js
 function add(a, b) {
-  return a + b
+   return a + b
 }
 ```
 
@@ -20,7 +20,7 @@ Une _expression de fonction_ ou _fonction anonyme_ est une fonction sans nom ass
 
 ```js
 const add = function (a, b) {
-  return a + b
+   return a + b
 }
 ```
 
@@ -38,7 +38,7 @@ On peut donner une valeur par défaut à un paramètre avec `=`. Elle est utilis
 
 ```js
 function greet(name = "inconnu") {
-  return `Bonjour ${name}`
+   return `Bonjour ${name}`
 }
 
 greet("Alice") // "Bonjour Alice"
@@ -64,13 +64,13 @@ Quand une fonction est assignée comme propriété d'un objet, on l'appelle une 
 
 ```js
 const calculator = {
-  add: function (a, b) {
-    return a + b
-  },
-  // Syntaxe raccourcie (ES6)
-  subtract(a, b) {
-    return a - b
-  },
+   add: function (a, b) {
+      return a + b
+   },
+   // Syntaxe raccourcie (ES6)
+   subtract(a, b) {
+      return a - b
+   },
 }
 
 calculator.add(2, 3) // 5
@@ -87,10 +87,10 @@ Dans une méthode, `this` référence l'objet qui contient la méthode :
 
 ```js
 const user = {
-  name: "John",
-  greet() {
-    return `Bonjour, je m'appelle ${this.name}`
-  },
+   name: "John",
+   greet() {
+      return `Bonjour, je m'appelle ${this.name}`
+   },
 }
 ```
 
@@ -100,7 +100,7 @@ Par défaut, `this` dépend de la façon dont la fonction est appelée. La méth
 
 ```js
 function greet(greeting) {
-  return `${greeting}, je m'appelle ${this.name}`
+   return `${greeting}, je m'appelle ${this.name}`
 }
 
 const alice = { name: "Alice" }
@@ -114,10 +114,10 @@ La méthode `call` permet d'utiliser une méthode d'un objet sur un autre objet 
 
 ```js
 const user = {
-  name: "John",
-  greet() {
-    return `Bonjour, je m'appelle ${this.name}`
-  },
+   name: "John",
+   greet() {
+      return `Bonjour, je m'appelle ${this.name}`
+   },
 }
 
 const other = { name: "Marie" } // pas de méthode greet
@@ -133,7 +133,7 @@ La méthode `bind` fonctionne comme `call`, mais n'invoque pas la fonction. Elle
 
 ```js
 function greet(greeting) {
-  return `${greeting}, je m'appelle ${this.name}`
+   return `${greeting}, je m'appelle ${this.name}`
 }
 
 const alice = { name: "Alice" }
@@ -148,7 +148,7 @@ La méthode `bind` accepte aussi des arguments supplémentaires après `this`. I
 
 ```js
 function multiply(a, b) {
-  return a * b
+   return a * b
 }
 
 const double = multiply.bind(null, 2)
@@ -168,7 +168,7 @@ const add = (a, b) => a + b
 
 // `operation` est le paramètre qui reçoit le callback
 function calculate(a, b, operation) {
-  return operation(a, b)
+   return operation(a, b)
 }
 
 calculate(2, 3, add) // 5
@@ -186,9 +186,9 @@ Puisque les fonctions sont des valeurs, une fonction peut aussi en retourner une
 
 ```js
 function createMultiplier(factor) {
-  return function (n) {
-    return n * factor
-  }
+   return function (n) {
+      return n * factor
+   }
 }
 
 const double = createMultiplier(2)
@@ -208,12 +208,12 @@ Une **closure** (fermeture) est une fonction qui conserve l'accès aux variables
 
 ```js
 function createCounter() {
-  let count = 0
+   let count = 0
 
-  return function () {
-    count++
-    return count
-  }
+   return function () {
+      count++
+      return count
+   }
 }
 
 const counter = createCounter()
@@ -237,12 +237,12 @@ Une **IIFE** (_Immediately Invoked Function Expression_) est une expression de f
 
 ```js
 ;(function () {
-  console.log("Exécutée immédiatement")
+   console.log("Exécutée immédiatement")
 })()(
-  // Avec une fonction fléchée
-  () => {
-    console.log("Exécutée immédiatement")
-  },
+   // Avec une fonction fléchée
+   () => {
+      console.log("Exécutée immédiatement")
+   },
 )()
 ```
 

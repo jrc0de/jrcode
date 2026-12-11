@@ -39,7 +39,7 @@ _italique_ ou _italique_
 ```markdown
 - Item 1
 - Item 2
-  - Sous-élément
+   - Sous-élément
 ```
 
 ## Listes ordonnées
@@ -109,8 +109,8 @@ Génère :
 
 ```html
 <img
-  src="chemin/vers/image.png"
-  alt="Texte alternatif"
-  title="Légende de l'image"
+   src="chemin/vers/image.png"
+   alt="Texte alternatif"
+   title="Légende de l'image"
 />
 ```
