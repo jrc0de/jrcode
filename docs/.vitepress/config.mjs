@@ -134,7 +134,9 @@ export default defineConfig({
                text: "Vue",
                items: [
                   { text: "Structure de base", link: "/vue/index" },
-                  { text: "Syntaxe de template", link: "/vue/template-syntax" },
+                  { text: "La réactivité", link: "/vue/reactivity" },
+                  { text: "Syntaxe de template", link: "/vue/templating" },
+                  { text: "Gestion d'évènement", link: "/vue/events" },
                ],
             },
          ],
