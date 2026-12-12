@@ -2,15 +2,14 @@
 
 ## Introduction
 
-Une directive est un attribut spécial, préfixé par `v-directive`, qui indique à Vue de faire quelque chose avec l'élément HTML sur lequel elle est placée.
+Une directive est un attribut spécial, préfixé par `v-`, qui indique à Vue de faire quelque chose avec l'élément HTML sur lequel elle est placée. Sa syntaxe générale est `directive:argument.modificateur="expression"`.
 
-::: info `v-directive:argument.modificateur="expression"`
-
-- `directive` identifie la directive (`bind`, `on`, `model`...)
-- `argument` précise sur quoi elle agit (`href`, `click`...)
-- `modificateur` ajuste son comportement (`prevent`, `trim`...)
-- `expression` est du JavaScript évalué par Vue
-  :::
+| Élément        | Rôle                                                                                              | Exemple      |
+| -------------- | ------------------------------------------------------------------------------------------------- | ------------ |
+| `directive`    | Indique ce que Vue doit faire                                                                     | `v-on`       |
+| `argument`     | Précise sur quoi la directive agit                                                                | `submit`     |
+| `modificateur` | Ajuste son comportement, sans code supplémentaire. Il se place après un point et peut être chaîné | `prevent`    |
+| `expression`   | JavaScript évalué par Vue                                                                         | `onSubmit()` |
 
 ## Directive `v-html`
 
@@ -120,16 +119,23 @@ const name = ref("")
 </script>
 ```
 
+## Modificateurs de `v-model`
+
+| Modificateur | Effet                                                                                     |
+| ------------ | ----------------------------------------------------------------------------------------- |
+| `.trim`      | Supprime les espaces au début et à la fin de la saisie                                    |
+| `.number`    | Convertit la saisie en nombre                                                             |
+| `.lazy`      | Met à jour la donnée quand le champ perd le focus (événement `change` plutôt que `input`) |
+
 ## Directive `v-on`
 
-La directive `v-on` écoute les événements du DOM et exécute du code en réponse. Sa forme peut être raccourcie avec la syntaxe `@`. Le gestionnaire peut être une expression JavaScript simple, ou le nom d'une méthode définie dans le script. Dès que la logique dépasse une expression, on préfère la méthode.
+La directive `v-on` écoute les événements du DOM et exécute du code en réponse. Sa forme peut être raccourcie avec la syntaxe `@`. Le gestionnaire peut être une expression JavaScript simple, ou l'appel d'une méthode définie dans le script. Dès que la logique dépasse une expression, on préfère la méthode.
 
 ```vue
 <template>
    <p>Compteur : {{ count }}</p>
    <button v-on:click="count++">Ajouter 1</button>
    <button @click="count--">Retirer 1</button>
-   <button @click="greet">Dire bonjour</button>
    <button @click="greet()">Dire bonjour</button>
 </template>
 
@@ -141,3 +147,36 @@ function greet() {
 }
 </script>
 ```
+
+## Modificateurs de `v-on`
+
+| Modificateur | Effet                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------- |
+| `.prevent`   | Appelle `event.preventDefault()`                                                        |
+| `.stop`      | Empêche l'événement de remonter aux éléments parents                                    |
+| `.once`      | Ne déclenche le gestionnaire qu'une seule fois                                          |
+| `.self`      | Ne réagit que si l'événement provient de l'élément lui-même, et non d'un de ses enfants |
+| `.left`      | Réagit uniquement au clic gauche                                                        |
+| `.right`     | Réagit uniquement au clic droit                                                         |
+| `.middle`    | Réagit uniquement au clic central (molette)                                             |
+
+## Directive `v-once`
+
+La directive `v-once` fait afficher un élément une seule fois. Après ce premier rendu, l'élément et tous ses enfants sont traités comme du contenu statique : ils ne se mettent plus à jour, même si la donnée change.
+
+```vue
+<template>
+   <input v-model="name" />
+   <p>Normal : {{ name }}</p>
+   <p v-once>Figé : {{ name }}</p>
+</template>
+
+<script setup>
+import { ref } from "vue"
+const name = ref("Marie")
+</script>
+```
+
+::: tip Astuce
+La directive `v-once` sert surtout à optimiser l'affichage d'un gros bloc de contenu qui ne change jamais : Vue n'a plus à le surveiller. Il ne faut pas la confondre avec le modificateur `.once` de la directive `v-on`, qui limite un gestionnaire d'événement à un seul déclenchement.
+:::
