@@ -78,3 +78,39 @@ function add(number) {
 }
 </script>
 ```
+
+## La fonction `watch()`
+
+Pour exécuter du code à chaque fois qu'une donnée change, on utilise la fonction `watch()`. Elle prend la donnée à surveiller et une fonction appelée avec la nouvelle valeur, puis l'ancienne. Contrairement à un `computed`, elle ne produit pas de valeur : elle sert à déclencher une action.
+
+```vue
+<template>
+   <p>Secondes écoulées : {{ seconds }}</p>
+</template>
+
+<script setup>
+import { ref, watch } from "vue"
+const seconds = ref(0)
+setInterval(() => {
+   seconds.value++
+}, 1000)
+
+watch(seconds, (newValue, oldValue) => {
+   console.log(`${oldValue} → ${newValue}`)
+})
+</script>
+```
+
+::: tip Astuce
+Par défaut, `watch()` ne s'exécute pas au chargement du composant, uniquement lors d'un changement. On ne passe pas `.value` à `watch()` : on lui donne le `ref` lui-même.
+:::
+
+## Synthèse
+
+|                            |                       Fonction                        |                Computed                 |                        Watch                         |
+| -------------------------- | :---------------------------------------------------: | :-------------------------------------: | :--------------------------------------------------: |
+| **Utilisation**            |       Dans le template (moustache ou événement)       |      Dans le template (moustache)       | Dans le script (jamais directement dans le template) |
+| **Exécution**              |  À chaque rendu du composant, ou à chaque événement   | Seulement si une donnée utilisée change |          Quand la donnée surveillée change           |
+| **Renvoie une valeur**     |                          Oui                          |                   Oui                   |                         Non                          |
+| **Accepte des paramètres** |                          Oui                          |                   Non                   |                         Non                          |
+| **À utiliser pour**        | Réagir à un événement ou calculer avec des paramètres | Une donnée qui dépend d'autres données  |       Une action déclenchée par un changement        |
