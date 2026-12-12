@@ -129,7 +129,7 @@ const name = ref("")
 
 ## Directive `v-on`
 
-La directive `v-on` écoute les événements du DOM et exécute du code en réponse. Sa forme peut être raccourcie avec la syntaxe `@`. Le gestionnaire peut être une expression JavaScript simple, ou l'appel d'une méthode définie dans le script. Dès que la logique dépasse une expression, on préfère la méthode.
+La directive `v-on` écoute les événements du DOM et exécute du code en réponse. Sa forme peut être raccourcie avec la syntaxe `@`. Le gestionnaire peut être une expression JavaScript simple, ou l'appel d'une fonction définie dans le script. Dès que la logique dépasse une expression, on préfère la fonction.
 
 ```vue
 <template>

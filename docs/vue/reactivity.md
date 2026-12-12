@@ -36,3 +36,45 @@ setInterval(() => {
 ::: tip Astuce
 Dans le `<script>`, on lit et on modifie la valeur avec `.value`. Dans le `<template>`, Vue _déballe_ automatiquement le `ref` : on écrit simplement `seconds`.
 :::
+
+## La fonction `computed()`
+
+Quand une valeur se calcule à partir d'autres données réactives, on utilise la fonction `computed()`. Elle prend une fonction qui renvoie le résultat, et Vue le recalcule automatiquement quand les données dont il dépend changent. Le résultat est mis en cache : tant que ces données ne changent pas, Vue réutilise la dernière valeur au lieu de refaire le calcul.
+
+```vue
+<template>
+   <p>Prix : {{ price }} €</p>
+   <p>Quantité : {{ quantity }}</p>
+   <p>Total : {{ total }} €</p>
+</template>
+
+<script setup>
+import { ref, computed } from "vue"
+const price = ref(2)
+const quantity = ref(10)
+const total = computed(() => price.value * quantity.value)
+</script>
+```
+
+::: tip Astuce
+Comme pour `ref()`, on lit un `computed` avec `.value` dans le `<script>`, et on l'écrit sans `.value` dans le `<template>`. Dès qu'une expression dans une moustache devient longue ou se répète, il vaut mieux la déplacer dans un `computed`.
+:::
+
+## Les fonctions
+
+Une fonction se déclare dans le `<script>` avec la syntaxe JavaScript habituelle, et s'appelle depuis le `<template>`, dans une _moustache_ ou sur un événement. Contrairement à un _computed_, elle n'est pas mise en cache : elle s'exécute à chaque appel. En revanche, elle accepte des paramètres et peut modifier des données.
+
+```vue
+<template>
+   <p>Quantité : {{ quantity }}</p>
+   <button @click="add(1)">Ajouter 1</button>
+</template>
+
+<script setup>
+import { ref } from "vue"
+const quantity = ref(0)
+function add(number) {
+   quantity.value += number
+}
+</script>
+```
